@@ -38,7 +38,11 @@ handshake deadlines: 10 seconds; command acknowledgement: 15 seconds. The UI
 provides manual reconnect and load retry. Opening the MFE starts its connection;
 leaving destroys scoped subscriptions and disconnects, while server runs continue.
 
-Text uses Angular interpolation. A2UI v1.0 surfaces render through official
+Assistant prose supports inline bold, italic and code through a pure tokenizing
+pipe; token contents still use Angular interpolation, never generated HTML.
+User messages remain plain text. This is not a full Markdown renderer (block
+syntax and links remain literal), and incomplete streamed delimiters remain text.
+A2UI v1.0 surfaces render through official
 @a2ui/lit and @a2ui/web_core 0.15.0 inside a standalone Angular host. A scoped view
 model owns the processor and teardown; unchanged message/surface/revision keys
 preserve local choices across streaming snapshots. The restricted basic catalog
@@ -46,6 +50,14 @@ allows Column, Text, Card, Button, CheckBox, ChoicePicker and Divider, with no
 renderer functions. Validation bounds the graph, bindings, actions and state;
 unsupported content has a readable fallback. Text widgets use the renderer's
 escaped plain-text fallback; Markdown HTML rendering is not enabled.
+Within cards, the host maps the basic catalog's public `--a2ui-text-color-text`
+variable to `--a2ui-color-on-surface`. This prevents checklist titles/descriptions
+from using the renderer's independently themed background foreground on a
+shell-themed card. Button-specific text colors, wire messages and actions remain
+unchanged, including non-card text roles. The basic renderer uses light DOM;
+host-prefixed styles without Angular emulated encapsulation reach its nested cards
+without deep selectors or global theme overrides. DOM contrast tests cover
+light/dark cards, inherited theme mismatches and the existing inert opacity.
 
 Actions emit typed intent through the feed/page/view model to ChatStore and the
 existing authenticated socket. Quiz/checklist feedback is server-persisted; prompt

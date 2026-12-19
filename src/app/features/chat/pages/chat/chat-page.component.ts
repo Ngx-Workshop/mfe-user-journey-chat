@@ -54,9 +54,9 @@ import { ChatComposerComponent } from '../../components/composer/chat-composer.c
             <h2>A little curiosity goes a long way.</h2><p>Learn through guided plans, quick practice, and workshops picked for your goals.</p>
             <button mat-flat-button [disabled]="vm.busy() || vm.connection() !== 'connected'" (click)="vm.create()">Start a conversation</button>
             <div class="chat__suggestions" aria-label="Ways to get started">
-              <button mat-stroked-button [disabled]="vm.busy() || vm.connection() !== 'connected'" (click)="vm.create('Build an interactive 20-minute Angular dependency injection learning checklist.')">Build a learning plan</button>
-              <button mat-stroked-button [disabled]="vm.busy() || vm.connection() !== 'connected'" (click)="vm.create('Give me an interactive Angular dependency injection practice quiz.')">Quiz my understanding</button>
-              <button mat-stroked-button [disabled]="vm.busy() || vm.connection() !== 'connected'" (click)="vm.create('Find published Angular workshops and show me the learning options.')">Explore workshops</button>
+              <button mat-stroked-button [disabled]="vm.busy() || vm.connection() !== 'connected'" (click)="vm.create('Build an interactive 20-minute Angular dependency injection learning checklist.')">Build an Angular DI checklist</button>
+              <button mat-stroked-button [disabled]="vm.busy() || vm.connection() !== 'connected'" (click)="vm.create('Give me an interactive Angular dependency injection practice quiz.')">Quiz me on Angular DI</button>
+              <button mat-stroked-button [disabled]="vm.busy() || vm.connection() !== 'connected'" (click)="vm.create('Find published Angular workshops and show me the learning options.')">Explore Angular workshops</button>
             </div>
           </div>
         }

@@ -2,10 +2,11 @@ import { A2uiSurfaceComponent } from '../a2ui/a2ui-surface.component';
 import { ChangeDetectionStrategy, Component, ElementRef, afterRenderEffect, input, output, viewChild } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import type { ChatMessageDto, UiActionIntent } from '../../models/chat.models';
+import { AssistantTextPipe } from '../../utils/assistant-text.pipe';
 
 @Component({
   selector: 'ngx-chat-message-feed',
-  imports: [DatePipe, A2uiSurfaceComponent],
+  imports: [DatePipe, A2uiSurfaceComponent, AssistantTextPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="feed" #feed role="log" aria-label="Conversation messages" aria-live="polite"
@@ -21,7 +22,20 @@ import type { ChatMessageDto, UiActionIntent } from '../../models/chat.models';
             <time>{{ message.createdAt | date:'shortTime' }}</time></div>
           @for (part of message.parts; track $index) {
             @switch (part.kind) {
-              @case ('text') { <p class="feed__text">{{ part.text }}</p> }
+              @case ('text') {
+                <p class="feed__text">
+                  @if (message.role === 'assistant') {
+                    @for (token of (part.text || '') | assistantText; track $index) {
+                      @switch (token.kind) {
+                        @case ('strong') { <strong>{{ token.text }}</strong> }
+                        @case ('em') { <em>{{ token.text }}</em> }
+                        @case ('code') { <code>{{ token.text }}</code> }
+                        @default { <span>{{ token.text }}</span> }
+                      }
+                    }
+                  } @else { <span>{{ part.text }}</span> }
+                </p>
+              }
               @case ('tool') { <p class="feed__activity">{{ part.text || 'Tool activity' }}</p> }
               @case ('a2ui') {
                 @if (part.ui; as ui) { <ngx-chat-learning-surface [ui]="ui" [messageId]="message.id" [disabled]="disabled()" (action)="action.emit($event)" /> }
