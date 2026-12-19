@@ -3,10 +3,11 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { NgxButton } from '@tmdjr/ngx-workshop-design-system';
 
 @Component({
   selector: 'ngx-chat-composer',
-  imports: [ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule],
+  imports: [ReactiveFormsModule, MatButtonModule, MatFormFieldModule, MatInputModule, NgxButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <form class="composer" [formGroup]="form()" (ngSubmit)="send.emit()">
@@ -19,10 +20,10 @@ import { MatInputModule } from '@angular/material/input';
       <div class="composer__actions">
         <span class="composer__note">AI responses may contain mistakes.</span>
         @if (running()) {
-          <button mat-stroked-button type="button" [disabled]="stopping() || !connected()" (click)="stop.emit()">
+          <button mat-stroked-button ngxButton surface="outline" motion="none" type="button" [disabled]="stopping() || !connected()" (click)="stop.emit()">
             {{ stopping() ? 'Stopping…' : 'Stop response' }}</button>
         } @else {
-          <button mat-flat-button type="submit" [disabled]="!enabled() || form().invalid || !form().controls.text.value.trim()">
+          <button mat-flat-button ngxButton motion="none" type="submit" [disabled]="!enabled() || form().invalid || !form().controls.text.value.trim()">
             {{ sending() ? 'Sending…' : 'Send message' }}</button>
         }
       </div>

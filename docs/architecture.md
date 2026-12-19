@@ -75,6 +75,25 @@ Angular/Material/CDK 21.1.0 and RxJS 7.8.2 remain aligned with the shell.
 Production bundling keeps existing webpack compatibility settings. Font inlining
 is disabled so production builds do not require Google Fonts network access.
 
+## Published design-system adoption
+
+The standalone document emits the official 21.0.11 theme once. Federated App uses
+an outer `ngx-learner-theme` host and inner `ngx-design-system` scope so semantic
+colors resolve before Material roles, without installing a remote global theme.
+Native Material commands use `NgxButton` with motion disabled; submit types,
+disabled/busy guards, keyboard handlers and intent outputs are unchanged.
+`NgxInlineStatus` renders connection state inside the original status live region.
+Material tokens theme the sidebar, composer, feed and existing A2UI public color
+bridge; card foreground mapping and inert opacity remain intact.
+
+The composer is an interactive form, the feed is a keyed streaming log, and
+A2UI cards/choices are server-driven interactive content: static NgxPanel or
+NgxCodeBlock are not equivalent replacements. Welcome and message headings retain
+their native hierarchy rather than gaining duplicate panel titles. Assistant prose
+keeps the escaped token parser and inline code, not a whole-message code block.
+Conversation buttons retain native semantics and selection indicators. This is
+source/scoped-test adoption, not mounted federation or cross-browser certification.
+
 Consumer pins published @tmdjr/service-ai-chat-contracts 0.0.7. Its reproducible
 archive SHA-1 matches publication evidence from backend Actions run #7. No producer
 checkout is required for consumer CI installation. The Lit renderer avoids the
