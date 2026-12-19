@@ -85,5 +85,10 @@ module.exports = withModuleFederationPlugin({
       strictVersion: true,
       requiredVersion: '0.4.0',
     },
+    '@tmdjr/ngx-workshop-design-system': {
+      singleton: true,
+      strictVersion: true,
+      requiredVersion: '21.0.11',
+    },
   },
 });

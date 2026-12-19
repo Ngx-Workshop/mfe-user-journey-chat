@@ -19,6 +19,9 @@ describe('Chat prose rendering', () => {
     fixture.componentRef.setInput('messages', [message('assistant', text), message('user', text)]);
     fixture.detectChanges();
     const host = fixture.nativeElement as HTMLElement;
+    const log = host.querySelector('[role="log"]')!;
+    expect(log.getAttribute('aria-live')).toBe('polite');
+    expect(host.querySelector('[role="status"]')?.textContent).toBe('Responding…');
     const prose = host.querySelectorAll('.feed__text');
     expect(prose[0].querySelector('strong')?.textContent).toBe('providers');
     expect(prose[0].querySelector('em')?.textContent).toBe('services');
@@ -34,9 +37,16 @@ describe('Chat prose rendering', () => {
     fixture.componentRef.setInput('messages', [message('assistant', 'Use **providers')]);
     fixture.detectChanges();
     const host = fixture.nativeElement as HTMLElement;
+    const article = host.querySelector('article');
+    const log = host.querySelector('[role="log"]')!;
     expect(host.querySelector('.feed__text')?.textContent).toBe('Use **providers');
     fixture.componentRef.setInput('messages', [message('assistant', 'Use **providers**')]);
     fixture.detectChanges();
     expect(host.querySelector('.feed__text strong')?.textContent).toBe('providers');
+    fixture.componentRef.setInput('messages', [{ ...message('assistant', 'Use **providers**'), status: 'completed' }]);
+    fixture.detectChanges();
+    expect(host.querySelector('article')).toBe(article);
+    expect(host.querySelector('[role="log"]')).toBe(log);
+    expect(host.querySelector('[role="status"]')).toBeNull();
   });
 });

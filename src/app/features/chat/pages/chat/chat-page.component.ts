@@ -2,26 +2,27 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { NgxButton, NgxInlineStatus } from '@tmdjr/ngx-workshop-design-system';
 import { ChatViewModel } from './chat.view-model';
 import { MessageFeedComponent } from '../../components/message-feed/message-feed.component';
 import { ChatComposerComponent } from '../../components/composer/chat-composer.component';
 
 @Component({
   selector: 'ngx-chat-page',
-  imports: [MatButtonModule, MatIconModule, MatProgressBarModule, MessageFeedComponent, ChatComposerComponent],
+  imports: [MatButtonModule, MatIconModule, MatProgressBarModule, NgxButton, NgxInlineStatus, MessageFeedComponent, ChatComposerComponent],
   providers: [ChatViewModel],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="chat" aria-label="Workshop chat">
       <aside class="chat__sidebar" aria-label="Conversations">
         <div class="chat__brand"><mat-icon aria-hidden="true">forum</mat-icon><strong>Workshop chat</strong></div>
-        <button mat-flat-button class="chat__new" [disabled]="vm.busy() || vm.sending() || vm.connection() !== 'connected'" (click)="vm.create()">
+        <button mat-flat-button ngxButton motion="none" class="chat__new" [disabled]="vm.busy() || vm.sending() || vm.connection() !== 'connected'" (click)="vm.create()">
           <mat-icon>add</mat-icon> New conversation</button>
         <p class="chat__label">RECENT CONVERSATIONS</p>
         @if (vm.loading()) { <mat-progress-bar mode="indeterminate" aria-label="Loading conversations" /> }
         @if (vm.loadError()) {
           <p class="chat__error" role="alert">{{ vm.loadError() }}</p>
-          <button mat-button (click)="vm.reload()">Retry loading</button>
+          <button mat-button ngxButton surface="outline" motion="none" (click)="vm.reload()">Retry loading</button>
         }
         <nav class="chat__list" aria-label="Recent conversations">
           @for (conversation of vm.conversations(); track conversation.id) {
@@ -37,9 +38,12 @@ import { ChatComposerComponent } from '../../components/composer/chat-composer.c
       </aside>
       <main class="chat__main">
         <header class="chat__header"><div><h1>{{ vm.current()?.title || 'Your learning companion' }}</h1>
-          <span class="chat__status" role="status">{{ vm.connection() === 'sign-in-required' ? 'Sign in required' : vm.connection() }}</span></div>
+          <span class="chat__status" role="status"><ngx-inline-status
+            [label]="vm.connection() === 'sign-in-required' ? 'Sign in required' : vm.connection()"
+            [tone]="vm.connection() === 'connected' ? 'success' : 'warning'"
+          /></span></div>
           @if (vm.connection() === 'disconnected' || vm.connection() === 'sign-in-required') {
-            <button mat-stroked-button (click)="vm.reconnect()">Reconnect</button>
+            <button mat-stroked-button ngxButton surface="outline" motion="none" (click)="vm.reconnect()">Reconnect</button>
           }
         </header>
         @if (vm.error()) { <div class="chat__error" role="alert">{{ vm.error() }}</div> }
@@ -52,11 +56,11 @@ import { ChatComposerComponent } from '../../components/composer/chat-composer.c
         } @else {
           <div class="chat__welcome"><mat-icon aria-hidden="true">auto_awesome</mat-icon>
             <h2>A little curiosity goes a long way.</h2><p>Learn through guided plans, quick practice, and workshops picked for your goals.</p>
-            <button mat-flat-button [disabled]="vm.busy() || vm.connection() !== 'connected'" (click)="vm.create()">Start a conversation</button>
+            <button mat-flat-button ngxButton motion="none" [disabled]="vm.busy() || vm.connection() !== 'connected'" (click)="vm.create()">Start a conversation</button>
             <div class="chat__suggestions" aria-label="Ways to get started">
-              <button mat-stroked-button [disabled]="vm.busy() || vm.connection() !== 'connected'" (click)="vm.create('Build an interactive 20-minute Angular dependency injection learning checklist.')">Build an Angular DI checklist</button>
-              <button mat-stroked-button [disabled]="vm.busy() || vm.connection() !== 'connected'" (click)="vm.create('Give me an interactive Angular dependency injection practice quiz.')">Quiz me on Angular DI</button>
-              <button mat-stroked-button [disabled]="vm.busy() || vm.connection() !== 'connected'" (click)="vm.create('Find published Angular workshops and show me the learning options.')">Explore Angular workshops</button>
+              <button mat-stroked-button ngxButton surface="outline" motion="none" [disabled]="vm.busy() || vm.connection() !== 'connected'" (click)="vm.create('Build an interactive 20-minute Angular dependency injection learning checklist.')">Build an Angular DI checklist</button>
+              <button mat-stroked-button ngxButton surface="outline" motion="none" [disabled]="vm.busy() || vm.connection() !== 'connected'" (click)="vm.create('Give me an interactive Angular dependency injection practice quiz.')">Quiz me on Angular DI</button>
+              <button mat-stroked-button ngxButton surface="outline" motion="none" [disabled]="vm.busy() || vm.connection() !== 'connected'" (click)="vm.create('Find published Angular workshops and show me the learning options.')">Explore Angular workshops</button>
             </div>
           </div>
         }
